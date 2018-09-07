@@ -42,7 +42,7 @@ In order to pass Lua values to the native function, marshalling must take place.
 
 |Lua type|Marshalling method|
 |-|-|
-|number|signed integer or float, depending on the numeric type|
+|number|32-bit integer or float, depending on the numeric type|
 |boolean|1 or 0, depending on the value|
 |light userdata|as is (light userdata are 32-bit)|
 |string|copied to the heap as a packed string, address is passed|
@@ -50,9 +50,11 @@ In order to pass Lua values to the native function, marshalling must take place.
 |const buffer|data copied to the heap, address is passed|
 |nil|only allowed in trailing position, not passed at all|
 
-Other arguments cannot be accurately represented and will produce an error if passed.
+Other arguments cannot be accurately represented and will produce an error if passed. Note that Lua represents both integers and floats as subtypes of a single `number` type, which usually works fine most of the time, but if a call to a native function is performed with an integer value stored as a float number, it will be treated as a float number.
 
-Natives with variable number of arguments cannot be provided with simple values, since all of them are passed by reference only; use buffers in this case (more information below). Also note that some natives may fail to correctly process packed strings (`printf`, for example), but you can use buffers as well to pass packed strings. Although all characters from a string will be copied to the heap, AMX will probably find the string end at the first null character, unless the used native function allows for another parameter that specified the length.
+Natives with variable number of arguments cannot be provided with simple values, since all of them are passed by reference only; use buffers in this case (more information below). Also note that some natives may fail to correctly process packed strings (`printf`, for example), but you can use buffers as well to pass unpacked strings.
+
+Although all characters from a string will be copied to the heap, AMX will probably find the string end at the first null character, unless the used native function allows for another parameter that specified the length.
 
 There are several conversion functions defined to help you translate the value returned from the function to different Lua types:
 
@@ -61,9 +63,10 @@ There are several conversion functions defined to help you translate the value r
 |`asnone`|no value is returned|
 |`asnil`|only `nil` is returned|
 |`asinteger`|signed 32-bit integer|
+|`asuinteger`|unsigned 32-bit integer|
 |`asfloat`|32-bit floating point number|
 |`asboolean`|`false` for 0, `true` otherwise|
-|`asstring`|AMX string reference (usually for plugin API only)|
+|`asstring`|AMX string reference (in natives usually for plugin API only)|
 |`asoffset`|an offset into a byte buffer; it is divided by 4 and added to 1|
 |`ashandle`|converted to `nil` for 0, a light userdata otherwise|
 
@@ -246,4 +249,17 @@ async(function()
   coroutine.yield(timer.ms, 100)
   print("after 100 ms")
 end)
+```
+
+## Strings
+Strings in Pawn are represented in two ways via cell arrays: packed and unpacked. Packed strings can store 4 characters in a single (32-bit) cell, while unpacked strings take a single cell for every character. In order for any function to determine if a string is packed or not, cells in packed strings are filled with characters from the highest to the lowest byte, i.e. `"0123"` corresponds to `0x30313233`. Unpacked strings can be used for UTF-32 strings, but since SA-MP has no use for them and most native functions work fine with packed strings, _YALP_ marshals all strings by default as packed, to save space.
+
+There are 4 functions in the `interop` package that work directly with strings. `setstring(buf, str, offset=1, len=-1, packed=true)` stores a string in a buffer, while `getstring(buf, offset=1, len=-1)` retrieves a string from a buffer (packed or not). There is also `asstring` intended mainly for use within public function, which receives a string address in the AMX machine, and converts it to a string.
+
+For creating unpacked strings, there is another function, `tocellstring`, that does precisely this. It creates a new buffer to hold the string and stores every character in each cell of the buffer. It can also be used for strings which contain null characters, since AMX API functions mark these as the end of the string. To circumvent this check, `tocellstring` assigns `0xFFFF00` to the cell to store the null character in a cell, but make it non-zero. Standard native functions should correctly treat this cell as a non-terminating null character:
+
+```lua
+local str = "abc\0def"
+print(#str, interop.native.strlen(str), interop.native.strlen(interop.tocellstring(str)))
+-- 7, 3, 7
 ```
