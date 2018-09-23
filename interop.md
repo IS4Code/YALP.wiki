@@ -48,6 +48,7 @@ In order to pass Lua values to the native function, marshalling must take place.
 |string|copied to the heap as a packed string, address is passed|
 |buffer|the address is passed directly|
 |const buffer|data copied to the heap, address is passed|
+|table|treated as a sequence, contents marshalled to the heap and copied back after the call|
 |nil|only allowed in trailing position, not passed at all|
 
 Other arguments cannot be accurately represented and will produce an error if passed. Note that Lua represents both integers and floats as subtypes of a single `number` type, which usually works fine most of the time, but if a call to a native function is performed with an integer value stored as a float number, it will be treated as a float number.
