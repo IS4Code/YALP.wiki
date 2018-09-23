@@ -17,27 +17,43 @@ _YALP_ provides these new packages:
 
 ## Other additions
 
-```lua
-print(...)
-```
+#### `print(...)`
 `print` behaves the same as in standard Lua, but uses the `logprintf` plugin API function.
 
-```lua
-take(num, func, ...)
-```
+#### `take(num, func, ...)`
 Calls `func(...)`, expecting `num` results. Since some functions in the Lua API are optimized based on the number of return values, it is necessary to provide a method to specify this number explicitly. If the call returns less than `num` results, the rest is filled with `nil`s.
 
-```lua
-bind(func, ...)
-```
+#### `bind(func, ...)`
 Binds a function to a variable number of fixed arguments, and returns a new function which, when called, passes the original arguments as well as the new ones to `func`.
 
-```lua
-async(func, ...)
-```
+#### `async(func, ...)`
 Creates a new coroutine and runs `func` within it, passing all arguments to the function. The function is expected to yield values `reg, ...`, and `async` calls `reg(cont, ...)`, where `cont` is a continuation function that resumes the coroutine.
 
+#### `import(...)`
+Traverses all available local variables in the currently executing function, and if some of them are `nil`, they are assigned based on their name from tables passed to `import`.
+
 ```lua
-table.clear(t)
+local print
+import(_G)
+assert(print == _G.print)
 ```
-Removes all elements from `t`.
+
+#### `argcheck(arg, type [, pos])`
+Attempts to match `arg` against type `type` (or convert to if possible). `type` may be any Lua type string, as well as `integer` or `float`. The conversion follows standard Lua conversion rules (i.e. a numeric string can be converted to a number, and number can be converted to a string).
+
+If the types don't match, an error is raised from the caller function. `pos` specifies the index of the argument in the caller function (if it is not specified, the function tries to find it based on the value).
+
+#### `optcheck(val, arg [, pos])`
+If `val` is `nil`, raise an "invalid option" error for the argument `arg` (on position `pos` in the caller function). Otherwise, returns `val`.
+
+#### `map(func, ...)`
+Calls `func(x)` for every argument `x` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield.
+
+#### `table.clear(t)`
+Removes all elements from `t`. Metamethods may be invoked.
+
+#### `table.copy(from, to)`
+Copies the table contents from `from` to `to`. Metamethods may be invoked.
+
+#### `debug.numresults([level])`
+Returns the number of return values expected by the caller of a function at `level` (default is 1).
