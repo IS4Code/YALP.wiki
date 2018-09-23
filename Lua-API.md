@@ -47,7 +47,7 @@ If the types don't match, an error is raised from the caller function. `pos` spe
 If `val` is `nil`, raise an "invalid option" error for the argument `arg` (on position `pos` in the caller function). Otherwise, returns `val`.
 
 #### `map(func, ...)`
-Calls `func(x)` for every argument `x` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield.
+Calls `func(x)` for every argument `x` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield. This function uses return value optimizaion, so `func` may not be called for all values.
 
 #### `table.clear(t)`
 Removes all elements from `t`. Metamethods may be invoked.
