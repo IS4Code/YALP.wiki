@@ -3,6 +3,8 @@
   * [Creating a Lua gamemode or filterscript](Creating-a-Lua-gamemode-or-filterscript)
 * [Pawn API](Pawn-API)
 * [Lua API](Lua-API)
+  * [Base functions](base-functions)
   * [`interop`](interop)
+  * [`interop` functions](interop-functions)
   * [`timer`](timer)
   * [`remote`](remote)
