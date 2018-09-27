@@ -1,6 +1,9 @@
 #### `print(...)`
 `print` behaves the same as in standard Lua, but uses the `logprintf` plugin API function.
 
+#### `require(modname)`
+This function is available without having to use the `package` package, to support safe loading of other packages. It tries to look into "scriptfiles/lua" for a Lua module, or "plugins" for a C module.
+
 #### `take(num, func, ...)`
 Calls `func(...)`, expecting `num` results. Since some functions in the Lua API are optimized based on the number of return values, it is necessary to provide a method to specify this number explicitly. If the call returns less than `num` results, the rest is filled with `nil`s.
 
