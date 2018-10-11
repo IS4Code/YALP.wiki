@@ -9,7 +9,7 @@ Calls `func(...)` but every `count` (default 100000) Lua VM instructions yields 
 
 Non-Lua code cannot be interrupted this way, but most native functions in _YALP_ can handle calling functions that may yield.
 
-#### `parallelreg([count, ] func, regfunc, ...)`
+#### `parallelex(count, regfunc, func, ...)`
 Like `parallel`, but it yields `regfunc`.
 
 #### `sleep(ms)`
@@ -22,3 +22,10 @@ Analogous to `coroutine.yield(timer.ms, ms, ...)`. Usually, this function should
 
 #### `waitticks(ticks, ...)`
 Analogous to `coroutine.yield(timer.tick, ticks, ...)` with semantics similar to `wait`.
+
+#### `timeout(ms, func, ...)`
+Calls `func(...)` but interrupts it if it takes longer than `ms` milliseconds. The function must be executing Lua code in order to be interrupted. If there is a call to a C function that doesn't execute any Lua code in the same thread, or `coroutine.yield`, the function will be interrupted after it ends. `func` may be a coroutine, in which case it is resumed with `...`.
+
+This function creates a new system thread that waits for the specified time and then asynchronously sets a count 1 hook in the Lua thread. The hook simply raises an error on the next Lua instruction. Use of `pcall` does intercept the error, but the hook is still active, and so the code that follows the call to `pcall` again invokes the hook, until the execution returns back to `timeout`, where the hook is unregistered.
+
+The hook is only effective in the same Lua thread (if `func` is not a coroutine) that called `timeout`, and so calls to `coroutine.resume` will bypass it. You can use `coroutine.resumehooked` to resume a coroutine in a way that is aware of the parent coroutine's hooks.
