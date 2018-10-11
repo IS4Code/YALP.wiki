@@ -5,7 +5,7 @@
 This function is available without having to use the `package` package, to support safe loading of other packages. It tries to look into "scriptfiles/lua" for a Lua module, or "plugins" for a C module.
 
 #### `take(num, func, ...)`
-Calls `func(...)`, expecting `num` results. Since some functions in the Lua API are optimized based on the number of return values, it is necessary to provide a method to specify this number explicitly. If the call returns less than `num` results, the rest is filled with `nil`s.
+Calls `func(...)`, expecting `num` results. Since some functions in the Lua API are optimized based on the number of return values, it is necessary to provide a method to specify this number explicitly. If the call returns less than `num` results, the rest is filled with `nil`s. If `num` is -1, `func` will be called expecting all return values.
 
 #### `bind(func, ...)`
 Binds a function to a variable number of fixed arguments, and returns a new function which, when called, passes the original arguments as well as the new ones to `func`.
@@ -41,3 +41,6 @@ Copies the table contents from `from` to `to`. Metamethods may be invoked.
 
 #### `debug.numresults([level])`
 Returns the number of return values expected by the caller of a function at `level` (default is 1).
+
+#### `coroutine.resumehooked(co, ...)`
+Analogous to `coroutine.resume`, but it also sets a hook that tries to invoke the hook in the caller's thread if it exists at the point of the hook being invoked.
