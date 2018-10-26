@@ -130,7 +130,7 @@ interop.natives.printf("%d %f %s", interop.tobuffer(5, -1.0, "str"))
 -- creates a new buffer for every argument; results in memory fragmentation
 interop.natives.printf("%d %f %s", interop.tocbuffer(5, -1.0, "str"))
 -- making the buffer const requires the values to be copied to the heap before calling the native; very inefficient
-interop.natives.printf("%d %f %s", interop.varargs(5, -1.0, "str"))
+interop.natives.printf("%d %f %s", interop.struct(5, -1.0, "str"))
 -- creates a single buffer to hold all the arguments, and returns spans to them; the data is kept together when accessed from the native function
 local pin = interop.heapalloc(0) -- creates a single span to represent the beginning of arguments
 interop.natives.printf("%d %f %s", interop.heapalloc(5, -1.0, "str"))
