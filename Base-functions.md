@@ -33,6 +33,9 @@ If `val` is `nil`, raise an "invalid option" error for the argument `arg` (on po
 #### `map(func, ...)`
 Calls `func(x)` for every argument `x` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield. This function uses return value optimizaion, so `func` may not be called for all values.
 
+#### `exit()`
+Prevents any further code from executing in the Lua instance. On the next server tick, the Lua state is closed and all its resources freed. This function can be called only from the main thread.
+
 #### `table.clear(t)`
 Removes all elements from `t`. Metamethods may be invoked.
 
