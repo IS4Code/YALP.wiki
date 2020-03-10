@@ -187,7 +187,7 @@ Public variables are not used much by plugins, but in case they are needed, _YAL
 
 ## Tags
 
-Some plugins may rely on using the `tagof` operator in Pawn. _YALP_ fully mimics the AMX tag API and allows Lua code to dynamically create any tag needed. `interop.tagof` can take either a string argument, in which case it finds or registers a new tag with its name (a strong tag if it begins on an uppercase letter), and returns it code (as light userdata). For an argument of other type, it behaves in accordance with Pawn. Float numbers are treated as `Float`, boolean values as `bool`, and other marshallable values are tagless (returns `0x80000000`).
+Some plugins may rely on using the `tagof` operator in Pawn. _YALP_ fully mimics the AMX tag API and allows Lua code to dynamically create any tag needed. `interop.tagof` can take either a string argument, in which case it finds or registers a new tag with its name (a strong tag if it begins on an uppercase letter), and returns its code (as light userdata). For an argument of other type, it behaves in accordance with Pawn. Float numbers are treated as `Float`, boolean values as `bool`, and other marshallable values are tagless (returns `0x80000000`).
 
 In AMX programs compiled from Pawn, tag id and tag index usually do not match, because the tag is created for each used tag, while only exported ("public") tags have an index. In the fake AMX created by _YALP_, tag id and tag index always match (only the tag id has its upper flags set if it's strong).
 
