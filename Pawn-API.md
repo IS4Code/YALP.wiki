@@ -6,7 +6,7 @@ Since handling errors between Pawn and Lua code is tricky, you should only use t
 ```pawn,
 native Lua:lua_newstate(lua_lib:load=lua_baselibs, lua_lib:preload=lua_newlibs, memlimit=-1);
 ```
-Creates a new Lua instance, specifying optionally the base packages that should be loaded, and other packages that are available via `require`. `memlimit` (kilobytes) may be specified as well to specify the maximum memory capacity of the Lua instance (allocations past the limit will fail).
+Creates a new Lua instance, specifying optionally the base packages that should be loaded in the environment table, and other packages that are available via `require`. `memlimit` (kilobytes) may be specified as well to set the maximum memory capacity of the Lua instance (allocations past the limit will fail).
 
 The result of this function is a Lua handle, or `Lua:0` on failure.
 
