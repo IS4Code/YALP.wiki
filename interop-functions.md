@@ -34,7 +34,7 @@ Converts each argument in the argument list into a light userdata that mimics ho
 #### `natives()`
 Return an iterator function that goes through all native functions known to the script (both cached and yet uncached) and returns the name of each function and the index of its batch (plugins usually register functions in batches, thus the same batch index can be used to group similar functions together).
 
-The order of the returned functions is unspecified.
+The order of the returned functions is unspecified. The generic `for` can be used to easily iterate the result:
 
 ```lua
 for name, batch in interop.natives() do
