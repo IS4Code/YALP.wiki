@@ -7,7 +7,7 @@ Looks for a native function exported to Pawn scripts by its name. If the functio
 Passing `true` as `fast` switches to an alternate calling mode for the function, which does not include advanced marshalling options that requires allocation of additional structures. This disables the possibility of using strings, tables and buffers when calling the function.
 
 #### `native`
-This table can be used to retrieve and cache Pawn functions based on their name.
+This table can be used to retrieve and cache Pawn functions based on their name. When an element with a specific key is requested, `getnative` is called to retrieve the native function, and it also stores the result in the table so that the lookup is quicker next time it is used. The default values for the parameters of `getnative` can be changed with `nativeopts`.
 
 ```lua
 interop.native.SendClientMessageToAll(-1, "Hello world!)
@@ -24,6 +24,20 @@ local x, y, z = interop.vacall(interop.native.GetPlayerPos, interop.asnone, play
 
 #### `sleep(cont, value)`
 Terminates the current public function with an error representing the Pawn `sleep` instruction. If `value` is a function, it is called to obtain the sleep argument, or if it is a primitive value, it is used as the argument. A continuation function `cont` will be registered and stored in the AMX machine. When the host tries to resume the code, the continuation will be called.
+
+#### `nativeopts([fast])`
+Changed the arguments the loader function for the `native` table uses for native function lookup. The meaning of the arguments is the same as for `getnative`.
+
+#### `marshal(...)
+Converts each argument in the argument list into a light userdata that mimics how arguments are marshalled when calling a native function. Only simple types are supported (numbers, booleans and light userdata), `nil` is ignored in trailing position.
+
+#### `natives()`
+Return an iterator function that goes through all native functions known to the script (both cached and yet uncached) and returns the name of each function and the index of its batch (plugins usually register functions in batches, thus the same batch index can be used to group similar functions together).
+
+The order of the returned functions is unspecified.
+
+#### `numnatives()`
+Returns the number of natives that are returned from `natives()`.
 
 ## Public
 #### `public`
