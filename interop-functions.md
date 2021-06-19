@@ -28,13 +28,19 @@ Terminates the current public function with an error representing the Pawn `slee
 #### `nativeopts([fast])`
 Changed the arguments the loader function for the `native` table uses for native function lookup. The meaning of the arguments is the same as for `getnative`.
 
-#### `marshal(...)
+#### `marshal(...)`
 Converts each argument in the argument list into a light userdata that mimics how arguments are marshalled when calling a native function. Only simple types are supported (numbers, booleans and light userdata), `nil` is ignored in trailing position.
 
 #### `natives()`
 Return an iterator function that goes through all native functions known to the script (both cached and yet uncached) and returns the name of each function and the index of its batch (plugins usually register functions in batches, thus the same batch index can be used to group similar functions together).
 
 The order of the returned functions is unspecified.
+
+```lua
+for name, batch in interop.natives() do
+  print(name, batch)
+end
+```
 
 #### `numnatives()`
 Returns the number of natives that are returned from `natives()`.
