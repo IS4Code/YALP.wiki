@@ -19,7 +19,7 @@ async(function()
   print("after 1 s");
   coroutine.yield(timer.tick, 100)
   print("after 100 ticks")
-end
+end)
 ```
 
 ## Parallel execution
