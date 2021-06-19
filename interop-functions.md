@@ -1,8 +1,10 @@
 These functions are located in the [`interop`](interop) package.
 
 ## Native
-#### `getnative(name)`
+#### `getnative(name [, fast])`
 Looks for a native function exported to Pawn scripts by its name. If the function is found, it is returned as a callable Lua function. Using the `native` table is prefered over this.
+
+Passing `true` as `fast` switches to an alternate calling mode for the function, which does not include advanced marshalling options that requires allocation of additional structures. This disables the possibility of using strings, tables and buffers when calling the function.
 
 #### `native`
 This table can be used to retrieve and cache Pawn functions based on their name.
