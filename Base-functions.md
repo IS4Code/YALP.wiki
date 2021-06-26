@@ -33,6 +33,9 @@ If `val` is `nil`, raise an "invalid option" error for the argument `arg` (on po
 #### `map(func, ...)`
 Calls `func(x, i)` for every argument `x` at position `i` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield. This function uses return value optimizaion, so `func` may not be called for all values if they are not used by the external code. Trailing `nil` values are not excluded when calling `func`.
 
+#### `apply(t, ...)`
+For every argument `x` at position `i` in `...`, calls `t[i](x)` and replaces `x` with the results. Other behaviour is the same as for `map`.
+
 #### `concat(...)`
 Produces a function from the arguments that, when called, appends its arguments to the original ones and concatenates them.
 
