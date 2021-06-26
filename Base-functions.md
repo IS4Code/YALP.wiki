@@ -31,10 +31,16 @@ If the types don't match, an error is raised from the caller function. `pos` spe
 If `val` is `nil`, raise an "invalid option" error for the argument `arg` (on position `pos` in the caller function). Otherwise, returns `val`.
 
 #### `map(func, ...)`
-Calls `func(x)` for every argument `x` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield. This function uses return value optimizaion, so `func` may not be called for all values.
+Calls `func(x, i)` for every argument `x` at position `i` in `...`, and replaces `x` with the values returned from `func` (may be zero or multiple). `func` is allowed to yield. This function uses return value optimizaion, so `func` may not be called for all values if they are not used by the external code. Trailing `nil` values are not excluded when calling `func`.
+
+#### `concat(...)`
+Produces a function from the arguments that, when called, appends its arguments to the original ones and concatenates them.
 
 #### `exit()`
 Prevents any further code from executing in the Lua instance. On the next server tick, the Lua state is closed and all its resources freed. This function can be called only from the main thread.
+
+#### `array(...)`
+Like `table.pack`, but the resulting table is 0-based.
 
 #### `table.clear(t)`
 Removes all elements from `t`. Metamethods may be invoked.
