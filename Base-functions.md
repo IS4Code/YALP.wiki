@@ -37,7 +37,7 @@ Calls `func(x, i)` for every argument `x` at position `i` in `...`, and replaces
 For every argument `x` at position `i` in `...`, calls `t[i](x)` and replaces `x` with the results. Other behaviour is the same as for `map`.
 
 #### `concat(...)`
-Produces a function from the arguments that, when called, appends its arguments to the original ones and concatenates them.
+Produces a function from the arguments that, when called, appends its arguments to the original ones and returns them in sequence.
 
 #### `exit()`
 Prevents any further code from executing in the Lua instance. On the next server tick, the Lua state is closed and all its resources freed. This function can be called only from the main thread.
