@@ -4,7 +4,7 @@ Registers a function to be called after `interval` milliseconds. The function wi
 #### `tick(func, interval, ...)`
 Registers a function to be called after `interval` server ticks. The function will be called in the main Lua thread. If additional arguments are provided, they will be passed to the function.
 
-#### `new(func, scheduler, ...)
+#### `new(func, scheduler, ...)`
 Creates a new timer object using `scheduler` (e.g. `timer.ms` or `timer.tick`), as if `scheduler(func, ...)` had been called. Returns a table with functions `elapsed`, `cancel` and `cancelled`. If `cancel` is called on the result, `func` will not be executed at all.
 
 #### `parallel([count, ] func, ...)`
