@@ -11,7 +11,7 @@ Calls `func(...)`, expecting `num` results. Since some functions in the Lua API 
 Binds a function to a variable number of fixed arguments, and returns a new function which, when called, passes the original arguments as well as the new ones to `func`.
 
 #### `async(func, ...)`
-Creates a new coroutine and runs `func` within it, passing all arguments to the function. The function is expected to yield values `reg, ...`, and `async` calls `reg(cont, ...)`, where `cont` is a continuation function that resumes the coroutine.
+Creates a new coroutine and runs `func` within it, passing all arguments to the function. The function is expected to yield values `reg, ...`, making `async` calls `reg(cont, ...)`, where `cont` is a continuation function that resumes the coroutine.
 
 #### `import(...)`
 Traverses all available local variables in the currently executing function, and if some of them are `nil`, they are assigned based on their name from tables passed to `import`.
