@@ -83,7 +83,7 @@ This function is similar to `lua_load`, but instead of using a function to provi
 ```pawn
 native lua_status:lua_write(LuaLoader:stream, const data[], size=-1);
 ```
-Writes a piece of a Lua chunk to a parser instance. If `size` is equal to -1, it computed as the string length of `data`. If the size of the data is 0, it represents the end of the stream and automatically closes the parser instance.
+Writes a piece of a Lua chunk to a parser instance. If `size` is equal to -1, it is computed as the string length of `data`. If the size of the data is 0, it represents the end of the stream and automatically closes the parser instance.
 
 When more chunk fragments are expected, this function returns `LUA_YIELD`. Otherwise, it returns `LUA_OK` when the parsing is finished, or another error code on failure. In both these cases, the parser instance is automatically destroyed, and the resulting function (or error message) is placed on the Lua stack.
 
