@@ -26,7 +26,7 @@ local x, y, z = interop.vacall(interop.native.GetPlayerPos, interop.asnone, play
 Terminates the current public function with an error representing the Pawn `sleep` instruction. If `value` is a function, it is called to obtain the sleep argument, or if it is a primitive value, it is used as the argument. A continuation function `cont` will be registered and stored in the AMX machine. When the host tries to resume the code, the continuation will be called.
 
 #### `nativeopts([fast])`
-Changed the arguments the loader function for the `native` table uses for native function lookup. The meaning of the arguments is the same as for `getnative`.
+Changes the arguments the loader function for the `native` table uses for native function lookup. The meaning of the arguments is the same as for `getnative`.
 
 #### `marshal(...)`
 Converts each argument in the argument list into a light userdata that mimics how arguments are marshalled when calling a native function. Only simple types are supported (numbers, booleans and light userdata), `nil` is ignored in trailing position.
